@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SparkleClean | Premium Cleaning Services</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: #0f172a;
+            color: #cbd5e1;
+            transition: background-color 0.4s ease, color 0.4s ease;
+        }
+
+        body.light-mode {
+            background-color: #f8fafc;
+            color: #334155;
+        }
+        
+        .glass-card {
+            background: rgba(30, 41, 59, 0.5);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        body.light-mode .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            border: 1px solid rgba(226, 232, 240, 0.6);
+            box-shadow: 0 10px 25px -5px rgba(148, 163, 184, 0.15);
+        }
+
+        .glass-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(217, 119, 6, 0.4); /* Golden Border */
+            box-shadow: 0 20px 40px -15px rgba(217, 119, 6, 0.15);
+        }
+        
+        body.light-mode .glass-card:hover {
+            border-color: rgba(217, 119, 6, 0.4);
+            box-shadow: 0 20px 40px -15px rgba(217, 119, 6, 0.1);
+        }
+
+        /* Golden / Amber Text & Primary Elements */
+        .text-primary { color: #d97706; } /* Golden Amber */
+        .bg-primary { background-color: #d97706; }
+        
+        .border-primary { border-color: #d97706; }
+        .hover-primary:hover { background-color: #b45309; }
+
+        /* Scroll Progress Bar */
+        #scroll-progress {
+            height: 4px;
+            background: #d97706;
+            width: 0%;
+            position: fixed;
+            top: 0;
+            z-index: 100;
+            transition: width 0.1s ease-out;
+        }
+
+        /* Hero Background Overlay */
+        .hero-bg {
+            background-image: linear-gradient(to right, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.72)), url('hero.jpeg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        body.light-mode .hero-bg {
+            background-image: linear-gradient(to right, rgba(248, 250, 252, 0.88), rgba(248, 250, 252, 0.72)), url('https://images.unsplash.com/photo-1581578731548-c64695cc6952?auto=format&fit=crop&w=1950&q=80');
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <div id="scroll-progress"></div>
+
+    <div class="bg-slate-950 border-b border-slate-800 text-slate-400 text-xs py-2 px-6 md:px-12 flex justify-between items-center transition-colors duration-300">
+        <div>
+            <span class="mr-4"><i class="fa-solid fa-location-dot text-primary mr-2"></i> 942 Luxury Boulevard, Suite 5A, NY</span>
+            <span class="hidden md:inline"><i class="fa-solid fa-envelope text-primary mr-2"></i> support@sparkleclean.com</span>
+        </div>
+        <div>
+            <span class="font-semibold text-amber-500"><i class="fa-solid fa-phone mr-2"></i> VIP SUPPORT: (555) 777-9999</span>
+        </div>
+    </div>
+
+    <nav id="navbar" class="sticky top-0 z-50 bg-slate-900/80 backdrop-blur-xl py-4 px-6 md:px-12 flex justify-between items-center border-b border-slate-800/60 transition-all duration-300">
+        <a href="#" class="flex items-center space-x-3 text-2xl font-extrabold text-white transition-colors duration-300">
+            <i class="fa-solid fa-wand-magic-sparkles text-primary text-3xl"></i>
+            <span>Sparkle<span class="text-amber-500 font-light">Clean</span></span>
+        </a>
+
+        <div class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-400 transition-colors duration-300">
+            <a href="#home" class="hover:text-amber-500 transition-colors">Home</a>
+            <a href="#services" class="hover:text-amber-500 transition-colors">Services</a>
+            <a href="#pricing" class="hover:text-amber-500 transition-colors">Pricing</a>
+            <a href="#about" class="hover:text-amber-500 transition-colors">About</a>
+            <a href="#contact-section" class="hover:text-amber-500 transition-colors">Contact</a>
+        </div>
+
+        <div class="flex items-center space-x-4">
+            <a href="#book" class="hidden md:inline-block bg-amber-600 hover:bg-amber-700 text-white text-sm font-semibold px-6 py-2.5 shadow-xl shadow-amber-600/20 rounded-xl transition-all duration-300">
+                Book Now
+            </a>
+            <button onclick="toggleMobileMenu()" class="md:hidden text-slate-400 text-xl focus:outline-none ml-2">
+                <i id="menu-icon" class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div id="mobile-menu" class="hidden md:hidden fixed inset-x-0 top-[77px] z-40 bg-slate-900 shadow-2xl py-6 px-6 flex flex-col space-y-5 text-base font-medium text-slate-400 border-t border-slate-800 transition-colors duration-300">
+        <a href="#home" onclick="toggleMobileMenu()" class="hover:text-amber-500">Home</a>
+        <a href="#services" onclick="toggleMobileMenu()" class="hover:text-amber-500">Services</a>
+        <a href="#pricing" onclick="toggleMobileMenu()" class="hover:text-amber-500">Pricing</a>
+        <a href="#about" onclick="toggleMobileMenu()" class="hover:text-amber-500">About</a>
+        <a href="#contact-section" onclick="toggleMobileMenu()" class="hover:text-amber-500">Contact</a>
+        <div class="flex flex-col space-y-3 pt-4 border-t border-slate-800">
+            <a href="#book" onclick="toggleMobileMenu()" class="bg-amber-600 text-center text-white text-sm font-semibold py-3 rounded-xl">Book Now</a>
+        </div>
+    </div>
+
+    <section id="home" class="hero-bg min-h-[580px] flex items-center justify-center text-center px-6 py-20 relative overflow-hidden transition-all duration-300">
+        <div class="max-w-4xl mx-auto relative z-10">
+            <span class="bg-amber-500/10 text-amber-500 border border-amber-500/20 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase mb-6 inline-block">
+                <i class="fa-solid fa-crown mr-1"></i> Premium Cleaning Experience
+            </span>
+            <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight tracking-tight mb-6 transition-colors duration-300">
+                Premium House <br>
+                <span class="text-primary">Cleaning Services</span>
+            </h1>
+            <p class="text-slate-400 text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed transition-colors duration-300">
+                Experience luxury living with our 5-star sanitization schedules, utilizing eco-friendly, non-toxic products and top-tier personnel.
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="#book" class="bg-amber-600 hover:bg-amber-700 text-white font-semibold px-8 py-4 rounded-xl shadow-2xl shadow-amber-600/20 transition-all w-full sm:w-auto">
+                    <i class="fa-regular fa-calendar-check mr-2"></i> Book Appointment
+                </a>
+                <a href="#pricing" class="bg-slate-800/80 backdrop-blur-sm text-white border border-slate-700/60 font-semibold px-8 py-4 rounded-xl hover:bg-slate-700 transition-all w-full sm:w-auto">
+                    View Pricing
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-24 px-6 md:px-12 max-w-7xl mx-auto transition-colors duration-300">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-primary text-xs font-bold uppercase tracking-widest block mb-2">Our Capabilities</span>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4 transition-colors duration-300">High-End Sanitation Services</h2>
+            <p class="text-slate-500 text-sm">Tailored, sophisticated schedules for residential, office, and commercial properties.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="glass-card p-8 rounded-3xl">
+                <div class="w-14 h-14 bg-amber-950/40 text-amber-500 flex items-center justify-center rounded-2xl text-2xl mb-6 border border-amber-500/20">
+                    <i class="fa-solid fa-house"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3 transition-colors duration-300">House Cleaning</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">Meticulous cleaning of living areas, bedrooms, and surfaces to maintain your high lifestyle standards.</p>
+                <a href="#book" class="text-xs font-semibold text-primary hover:text-amber-400">Secure Service <i class="fa-solid fa-arrow-right ml-1"></i></a>
+            </div>
+
+            <div class="glass-card p-8 rounded-3xl">
+                <div class="w-14 h-14 bg-amber-950/40 text-amber-500 flex items-center justify-center rounded-2xl text-2xl mb-6 border border-amber-500/20">
+                    <i class="fa-solid fa-broom"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3 transition-colors duration-300">Deep Cleaning</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">Detailed intensive treatments reaching hidden grime, removing stubborn stains, and sanitizing every corner.</p>
+                <a href="#book" class="text-xs font-semibold text-primary hover:text-amber-400">Secure Service <i class="fa-solid fa-arrow-right ml-1"></i></a>
+            </div>
+
+            <div class="glass-card p-8 rounded-3xl">
+                <div class="w-14 h-14 bg-amber-950/40 text-amber-500 flex items-center justify-center rounded-2xl text-2xl mb-6 border border-amber-500/20">
+                    <i class="fa-solid fa-kitchen-set"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3 transition-colors duration-300">Kitchen Detailing</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">Degreasing appliances, oven restoration, sanitization of counter spaces, and polishing stainless steel.</p>
+                <a href="#book" class="text-xs font-semibold text-primary hover:text-amber-400">Secure Service <i class="fa-solid fa-arrow-right ml-1"></i></a>
+            </div>
+
+            <div class="glass-card p-8 rounded-3xl">
+                <div class="w-14 h-14 bg-amber-950/40 text-amber-500 flex items-center justify-center rounded-2xl text-2xl mb-6 border border-amber-500/20">
+                    <i class="fa-solid fa-bath"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3 transition-colors duration-300">Bathroom Sanitization</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">Premium sanitization of bathtubs, anti-bacterial polishing of glass, and chrome restorations.</p>
+                <a href="#book" class="text-xs font-semibold text-primary hover:text-amber-400">Secure Service <i class="fa-solid fa-arrow-right ml-1"></i></a>
+            </div>
+
+            <div class="glass-card p-8 rounded-3xl">
+                <div class="w-14 h-14 bg-amber-950/40 text-amber-500 flex items-center justify-center rounded-2xl text-2xl mb-6 border border-amber-500/20">
+                    <i class="fa-solid fa-briefcase"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3 transition-colors duration-300">Executive Office</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">Preserve a polished corporate workspace with our quiet, highly professional on-demand cleaning crew.</p>
+                <a href="#book" class="text-xs font-semibold text-primary hover:text-amber-400">Secure Service <i class="fa-solid fa-arrow-right ml-1"></i></a>
+            </div>
+
+            <div class="glass-card p-8 rounded-3xl">
+                <div class="w-14 h-14 bg-amber-950/40 text-amber-500 flex items-center justify-center rounded-2xl text-2xl mb-6 border border-amber-500/20">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3 transition-colors duration-300">Move-In/Move-Out</h3>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">Full restoration treatments to ensure a flawless presentation for new occupants.</p>
+                <a href="#book" class="text-xs font-semibold text-primary hover:text-amber-400">Secure Service <i class="fa-solid fa-arrow-right ml-1"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <section id="pricing" class="py-24 px-6 md:px-12 bg-slate-900/50 border-t border-b border-slate-800 transition-colors duration-300">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-amber-500 text-xs font-bold uppercase tracking-widest block mb-2">Transparent Pricing</span>
+            <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-4 transition-colors duration-300">Unmatched Value & Elite Plans</h2>
+            <p class="text-slate-500 text-sm">Competitive, inclusive pricing structures without surprise hidden charges.</p>
+        </div>
+
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="glass-card p-8 rounded-3xl text-center flex flex-col justify-between">
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-2 transition-colors duration-300">Basic Plan</h3>
+                    <p class="text-slate-500 text-xs mb-6">Perfect for apartments & regular upkeep</p>
+                    <div class="text-4xl font-extrabold text-white mb-6 transition-colors duration-300">$49</div>
+                    <ul class="space-y-3 text-slate-400 text-sm text-center mb-8">
+                        <li><i class="fa-solid fa-check text-amber-500 mr-2"></i> Up to 1,000 Sq. Ft.</li>
+                        <li><i class="fa-solid fa-check text-amber-500 mr-2"></i> Surface Dusting & Vacuuming</li>
+                        <li><i class="fa-solid fa-xmark text-slate-700 mr-2"></i> Kitchen Detailing</li>
+                        <li><i class="fa-solid fa-xmark text-slate-700 mr-2"></i> Premium Sanitizers</li>
+                    </ul>
+                </div>
+                <a href="#book" class="block bg-slate-800 text-slate-300 font-bold py-3.5 px-6 rounded-xl hover:bg-slate-700 transition-all text-sm">Select Plan</a>
+            </div>
+
+            <div class="p-8 rounded-3xl bg-slate-800/80 border-2 border-amber-600/50 text-center flex flex-col justify-between shadow-2xl relative md:-translate-y-4 transition-colors duration-300">
+                <span class="bg-amber-600 text-white text-[10px] font-extrabold uppercase py-1 px-4 rounded-full absolute -top-3 left-1/2 transform -translate-x-1/2 shadow-lg shadow-amber-600/20">Highly Popular</span>
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-2 transition-colors duration-300">Standard Plan</h3>
+                    <p class="text-slate-400 text-xs mb-6">Best for residential family houses</p>
+                    <div class="text-4xl font-extrabold text-amber-500 mb-6 transition-colors duration-300">$89</div>
+                    <ul class="space-y-3 text-slate-300 text-sm text-center mb-8">
+                        <li><i class="fa-solid fa-check text-amber-500 mr-2"></i> Up to 2,000 Sq. Ft.</li>
+                        <li><i class="fa-solid fa-check text-amber-500 mr-2"></i> Deep Vacuum, Sweep, & Mop</li>
+                        <li><i class="fa-solid fa-check text-amber-500 mr-2"></i> Kitchen & Bathroom Polishing</li>
+                        <li><i class="fa-solid fa-check text-amber-500 mr-2"></i> Eco-friendly Sanitizers</li>
+                    </ul>
+                </div>
+                <a href="#book" class="block bg-amber-600 hover:bg-amber-700 text-white font-bold py-4 px-6 rounded-xl transition-all text-sm shadow-xl shadow-amber-600/20">Select Plan</a>
+            </div>
+
+            <div class="glass-card p-8 rounded-3xl text-center flex flex-col justify-between">
+                <div>
+                    <h3 class="text-white font-bold text-lg mb-2 transition-colors duration-300">Premium Plan</h3>
+                    <p class="text-slate-500 text-xs mb-6">Move-in/out or thorough deep cleaning</p>
+                    <div class="text-4xl font-extrabold text-white mb-6 transition-colors duration-300">$139</div>
+                    <ul class="space-y-3 text-slate-400 text-sm text-center mb-8">
+                        <li><i class="fa-solid fa-check text-amber-500 mr-2"></i> Unlimited Sq. Ft.</li>
+                        <li><i class="fa-solid fa-check text-amber-500 mr-2"></i> Full Deep-Sanitization</li>
+                        <li><i class="fa-solid fa-check text-amber-500 mr-2"></i> Advanced Appliance Restoration</li>
+                        <li><i class="fa-solid fa-check text-amber-500 mr-2"></i> VIP Concierge Support</li>
+                    </ul>
+                </div>
+                <a href="#book" class="block bg-slate-800 text-slate-300 font-bold py-3.5 px-6 rounded-xl hover:bg-slate-700 transition-all text-sm">Select Plan</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 px-6 md:px-12 bg-slate-950 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <div>
+                <span class="text-amber-500 text-xs font-bold uppercase tracking-widest block mb-2">Why Choose Us</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-6 leading-tight transition-colors duration-300">Advanced Care For Your Sanctuary And The Planet</h2>
+                <p class="text-slate-400 text-sm leading-relaxed mb-8">
+                    Our luxury treatments use 100% bio-degradable, non-toxic products that are completely safe for children and pets. All personnel are fully verified and insured.
+                </p>
+
+                <div class="grid grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="text-white font-bold mb-1 text-base transition-colors duration-300"><i class="fa-solid fa-user-shield text-amber-500 mr-2"></i> Vetted Staff</h4>
+                        <p class="text-slate-500 text-xs">Background-checked and certified crew.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-bold mb-1 text-base transition-colors duration-300"><i class="fa-solid fa-leaf text-amber-500 mr-2"></i> Non-Toxic</h4>
+                        <p class="text-slate-500 text-xs">Environmentally conscious products.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-bold mb-1 text-base transition-colors duration-300"><i class="fa-solid fa-headset text-amber-500 mr-2"></i> Concierge Support</h4>
+                        <p class="text-slate-500 text-xs">24/7 VIP assistance for your schedule.</p>
+                    </div>
+                    <div>
+                        <h4 class="text-white font-bold mb-1 text-base transition-colors duration-300"><i class="fa-solid fa-wallet text-amber-500 mr-2"></i> Elite Guarantees</h4>
+                        <p class="text-slate-500 text-xs">Unmatched standards or we re-clean free.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="relative h-[480px] rounded-3xl overflow-hidden border border-slate-800">
+                <img src="clean.png" alt="Why Choose Us" class="w-full h-full object-cover">
+            </div>
+        </div>
+    </section>
+
+    <section id="book" class="py-24 px-6 md:px-12 bg-slate-900/30 border-t border-slate-800 transition-colors duration-300">
+        <div class="max-w-4xl mx-auto glass-card p-8 md:p-12 rounded-3xl grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div>
+                <span class="text-primary text-xs font-semibold uppercase block mb-2">Book a Cleaning</span>
+                <h2 class="text-3xl font-extrabold text-white mb-4 transition-colors duration-300">Sparkle Your Sanctuary</h2>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                    Complete the form, and our 24/7 concierge will contact you within 30 minutes to confirm your appointment.
+                </p>
+                <div class="flex items-center space-x-4 bg-amber-950/40 border border-amber-500/20 p-4 rounded-xl text-sm mb-4">
+                    <i class="fa-solid fa-circle-check text-amber-500 text-xl"></i>
+                    <p class="text-slate-300 transition-colors duration-300">100% Satisfaction Guarantee. Secure payment after service is completed.</p>
+                </div>
+                <div class="text-slate-600 text-xs mt-4">
+                    <i class="fa-solid fa-lock text-slate-600 mr-2"></i> Your data is processed securely via SSL.
+                </div>
+            </div>
+
+            <form id="bookingForm" onsubmit="handleBooking(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1" for="name">Your Name*</label>
+                    <input type="text" id="name" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-200 focus:border-amber-600/60 focus:outline-none transition-colors" placeholder="Victoria Sterling">
+                    <p id="nameError" class="text-red-400 text-xs hidden mt-1">Please enter a valid name.</p>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1" for="phone">Phone Number*</label>
+                    <input type="tel" id="phone" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-200 focus:border-amber-600/60 focus:outline-none transition-colors" placeholder="(555) 000-0000">
+                    <p id="phoneError" class="text-red-400 text-xs hidden mt-1">Please enter a valid phone (min 10 digits).</p>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1" for="email">Email Address*</label>
+                    <input type="email" id="email" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-200 focus:border-amber-600/60 focus:outline-none transition-colors" placeholder="victoria@domain.com">
+                    <p id="emailError" class="text-red-400 text-xs hidden mt-1">Please enter a valid email address.</p>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1" for="serviceSelect">Service Type</label>
+                    <select id="serviceSelect" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-200 focus:border-amber-600/60 focus:outline-none transition-colors">
+                        <option value="House Cleaning">House Cleaning</option>
+                        <option value="Deep Cleaning">Deep Cleaning</option>
+                        <option value="Kitchen Detailing">Kitchen Detailing</option>
+                        <option value="Bathroom Sanitization">Bathroom Sanitization</option>
+                        <option value="Executive Office">Executive Office</option>
+                        <option value="Move-In/Move-Out">Move-In/Move-Out</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1" for="date">Date & Time*</label>
+                    <input type="datetime-local" id="date" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-200 focus:border-amber-600/60 focus:outline-none transition-colors">
+                    <p id="dateError" class="text-red-400 text-xs hidden mt-1">Please select a future date.</p>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1" for="address">Address*</label>
+                    <input type="text" id="address" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-200 focus:border-amber-600/60 focus:outline-none transition-colors" placeholder="942 Luxury Boulevard, NY">
+                    <p id="addressError" class="text-red-400 text-xs hidden mt-1">Please enter a valid address.</p>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-400 mb-1" for="message">Message (Optional)</label>
+                    <textarea id="message" rows="2" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-200 focus:border-amber-600/60 focus:outline-none transition-colors" placeholder="Special instructions (e.g. gate code, pets)"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold py-3.5 rounded-xl shadow-xl shadow-amber-600/10 transition-all">
+                    Submit Booking Request
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <section id="about" class="py-24 border-t border-slate-800 px-6 md:px-12 bg-slate-900/40 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <div>
+                <span class="text-amber-500 text-xs font-bold uppercase tracking-widest block mb-2">Our Experience</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-6 leading-tight transition-colors duration-300">Elevating Sanitation To A Professional Art</h2>
+                <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                    SparkleClean was founded in 2018 to redefine household and commercial cleanliness. We use premium non-toxic, eco-conscious solvents designed to maximize hygiene while reducing carbon footprints.
+                </p>
+                <p class="text-slate-400 text-sm leading-relaxed mb-8">
+                    Our crew members undergo stringent hospitality and safety checks, ensuring absolute trust and maximum professionalism for your property.
+                </p>
+                <div class="flex items-center space-x-8">
+                    <div>
+                        <div class="text-3xl font-extrabold text-white transition-colors duration-300">4,500+</div>
+                        <div class="text-slate-500 text-xs">Homes Cleaned</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-extrabold text-amber-500 transition-colors duration-300">50+</div>
+                        <div class="text-slate-500 text-xs">Certified Pros</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-extrabold text-amber-500 transition-colors duration-300">4.9/5</div>
+                        <div class="text-slate-500 text-xs">Customer Rating</div>
+                    </div>
+                </div>
+            </div>
+            <div class="relative h-[480px]">
+                <img src="b1.jpg" alt="Spotless Kitchen" class="w-4/5 h-4/5 object-cover rounded-3xl shadow-2xl border border-slate-800">
+                <img src="b2.png" alt="Detailing" class="absolute bottom-0 right-0 w-3/5 h-3/5 object-cover rounded-3xl shadow-2xl border-4 border-slate-950">
+            </div>
+        </div>
+    </section>
+
+    <section id="contact-section" class="py-24 px-6 md:px-12 max-w-7xl mx-auto transition-colors duration-300">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+            <div>
+                <span class="text-amber-500 text-xs font-semibold uppercase block mb-2">Get In Touch</span>
+                <h2 class="text-3xl font-extrabold text-white mb-6 transition-colors duration-300">Our Contact Center</h2>
+                <p class="text-slate-400 text-sm leading-relaxed mb-8">
+                    Feel free to contact our support team for corporate subscriptions, private consultations, or any queries you may have. We are available 24/7.
+                </p>
+
+                <div class="space-y-6 text-slate-400 text-sm mb-6 transition-colors duration-300">
+                    <div class="flex items-start space-x-3">
+                        <i class="fa-solid fa-location-dot text-amber-500 mt-1"></i>
+                        <span>942 Luxury Boulevard, Suite 5A, <br>New York, NY 10001</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <i class="fa-solid fa-envelope text-amber-500"></i>
+                        <span>support@sparkleclean.com</span>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <i class="fa-solid fa-phone text-amber-500"></i>
+                        <span>(555) 777-9999 / (555) 888-2222</span>
+                    </div>
+                </div>
+            </div>
+
+            <form id="contactForm" onsubmit="handleContact(event)" class="glass-card p-8 md:p-10 rounded-3xl flex flex-col gap-6">
+                <h3 class="text-lg font-bold text-white transition-colors duration-300">Send A Message</h3>
+                <div>
+                    <label class="block text-xs text-slate-400 font-semibold mb-1" for="cname">Name*</label>
+                    <input type="text" id="cname" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-200 focus:border-amber-600/60 focus:outline-none transition-colors" placeholder="Alexander Hamilton">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 font-semibold mb-1" for="cemail">Email*</label>
+                    <input type="email" id="cemail" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-200 focus:border-amber-600/60 focus:outline-none transition-colors" placeholder="alexander@domain.com">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-400 font-semibold mb-1" for="cmsg">Message*</label>
+                    <textarea id="cmsg" rows="3" required class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-sm text-slate-200 focus:border-amber-600/60 focus:outline-none transition-colors" placeholder="Type your message here..."></textarea>
+                </div>
+                <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white font-semibold py-3.5 rounded-xl transition-all">
+                    Send Message
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-slate-950 text-slate-500 py-12 px-6 md:px-12 text-xs border-t border-slate-900 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center space-x-3 text-white text-base font-extrabold transition-colors duration-300">
+                <i class="fa-solid fa-wand-magic-sparkles text-amber-500 text-2xl"></i>
+                <span>Sparkle<span class="text-amber-500 font-light">Clean</span></span>
+            </div>
+            <div class="flex flex-wrap justify-center gap-6">
+                <a href="#home" class="hover:text-white transition-colors">Home</a>
+                <a href="#services" class="hover:text-white transition-colors">Services</a>
+                <a href="#pricing" class="hover:text-white transition-colors">Pricing</a>
+                <a href="#about" class="hover:text-white transition-colors">About</a>
+                <a href="#contact-section" class="hover:text-white transition-colors">Contact</a>
+            </div>
+            <div class="flex justify-center space-x-4 text-sm">
+                <a href="#" class="hover:text-amber-500 transition-colors"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" class="hover:text-amber-500 transition-colors"><i class="fa-brands fa-twitter"></i></a>
+                <a href="#" class="hover:text-amber-500 transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#" class="hover:text-amber-500 transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto text-center border-t border-slate-900 mt-8 pt-6">
+            © 2026 SparkleClean Inc. All rights reserved.
+        </div>
+    </footer>
+
+    <div class="fixed bottom-6 right-6 z-40 flex flex-col gap-3">
+        <a href="#book" class="bg-amber-600 text-white p-4 rounded-full shadow-2xl shadow-amber-600/20 flex items-center justify-center transition-all animate-bounce hover:scale-105" title="Book Now">
+            <i class="fa-solid fa-calendar-plus text-lg"></i>
+        </a>
+        <a href="https://wa.me/15557779999" target="_blank" class="bg-amber-600 hover:bg-amber-700 text-white p-4 rounded-full shadow-2xl flex items-center justify-center transition-all hover:scale-105" title="WhatsApp Us">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+        </a>
+        <button onclick="scrollToTop()" id="backTopBtn" class="hidden bg-slate-800 text-slate-400 p-4 rounded-full shadow-2xl flex items-center justify-center transition-all hover:bg-slate-700 hover:scale-105" title="Back to Top">
+            <i class="fa-solid fa-chevron-up text-lg"></i>
+        </button>
+    </div>
+
+    <script>
+        // Toggle Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById("mobile-menu");
+            const icon = document.getElementById("menu-icon");
+            menu.classList.toggle("hidden");
+            icon.className = menu.classList.contains("hidden") ? "fa-solid fa-bars" : "fa-solid fa-xmark";
+        }
+
+        // Toggle Dark/Light Mode
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById("theme-icon");
+            
+            body.classList.toggle('light-mode');
+            
+            if (body.classList.contains('light-mode')) {
+                themeIcon.className = 'fa-solid fa-moon';
+            } else {
+                themeIcon.className = 'fa-solid fa-sun';
+            }
+        }
+
+        // Booking Validation 
+        function handleBooking(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById("name").value.trim();
+            const phone = document.getElementById("phone").value.trim();
+            const email = document.getElementById("email").value.trim();
+            const date = document.getElementById("date").value;
+            const address = document.getElementById("address").value.trim();
+
+            const nameError = document.getElementById("nameError");
+            const phoneError = document.getElementById("phoneError");
+            const emailError = document.getElementById("emailError");
+            const dateError = document.getElementById("dateError");
+            const addressError = document.getElementById("addressError");
+
+            let isValid = true;
+
+            if (name.length < 2) {
+                nameError.classList.remove("hidden");
+                isValid = false;
+            } else {
+                nameError.classList.add("hidden");
+            }
+
+            const phoneRegex = /^\+?[0-9\s()-]{10,20}$/;
+            if (!phoneRegex.test(phone)) {
+                phoneError.classList.remove("hidden");
+                isValid = false;
+            } else {
+                phoneError.classList.add("hidden");
+            }
+
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                emailError.classList.remove("hidden");
+                isValid = false;
+            } else {
+                emailError.classList.add("hidden");
+            }
+
+            const selectedDate = new Date(date);
+            const now = new Date();
+            if (!date || selectedDate <= now) {
+                dateError.classList.remove("hidden");
+                isValid = false;
+            } else {
+                dateError.classList.add("hidden");
+            }
+
+            if (address.length < 5) {
+                addressError.classList.remove("hidden");
+                isValid = false;
+            } else {
+                addressError.classList.add("hidden");
+            }
+
+            if (isValid) {
+                alert("Booking Submitted! Our concierge will contact you within 30 minutes.");
+                document.getElementById("bookingForm").reset();
+            }
+        }
+
+        function handleContact(event) {
+            event.preventDefault();
+            alert("Thank you! Our support team will contact you within 24 hours.");
+            document.getElementById("contactForm").reset();
+        }
+
+        // Scroll percentage/Progress & Back to Top
+        window.addEventListener('scroll', () => {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('scroll-progress').style.width = scrolled + '%';
+
+            const backTopBtn = document.getElementById('backTopBtn');
+            if (winScroll > 400) {
+                backTopBtn.classList.remove('hidden');
+            } else {
+                backTopBtn.classList.add('hidden');
+            }
+        });
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Setup Date input minimum
+        const now = new Date();
+        now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+        document.getElementById('date').min = now.toISOString().slice(0, 16);
+    </script>
+</body>
+</html>
